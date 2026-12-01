@@ -760,13 +760,6 @@
   }
 
   .project-card.placeholder p { flex: none; }
-
-  .projects-grid.is-narrow {
-    grid-template-columns: 1fr;
-    max-width: 400px;
-    margin: 0 auto;
-  }
-
   /* ---------- Offer (pricing tiers) ---------- */
   .offer-grid {
     display: grid;
@@ -1711,18 +1704,6 @@
     </div>
   </section>
 
-  <!-- PRODUCTS (fixed-price templates) -->
-  <section id="products" data-main>
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="section-tag">For developers</span>
-        <h2>Ready-made <span class="accent-text">templates</span></h2>
-      </div>
-
-      <div class="projects-grid is-narrow" id="productsGrid"></div>
-    </div>
-  </section>
-
   <!-- ===== SHOP VIEW (index.html#shop) — hidden on the main page, linked from the footer ===== -->
   <section id="shop" class="shop-intro" data-shop>
     <div class="container">
@@ -1998,19 +1979,6 @@
     }
     */
   ];
-
-  /* Fixed-price products for developers (main page, lower section). */
-  var GUMROAD_LINK = "[YOUR_GUMROAD_LINK]"; // paste the full https:// Gumroad URL here
-  var products = [
-    {
-      name: "React + Supabase Auth Template",
-      description: "A ready-to-use authentication system for developers. Clone, configure, ship.",
-      tags: ["React", "Supabase"],
-      price: "$29",
-      link: GUMROAD_LINK
-    }
-  ];
-
   var sourceProducts = [
     {
       name: "Coming soon",
@@ -2078,28 +2046,6 @@
       '</div>'
     );
   }).join("");
-
-  /* ---------- Render products ---------- */
-  document.getElementById("productsGrid").innerHTML = products.map(function (p) {
-    var tags = p.tags.map(function (t) { return '<span class="tag">' + t + '</span>'; }).join("");
-    var ready = /^https?:\/\//.test(p.link);
-    var cta = ready
-      ? '<a class="project-link" href="' + p.link + '" target="_blank" rel="noopener noreferrer">Get it <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>'
-      : '<span class="project-link">Coming soon</span>';
-    return (
-      '<div class="project-card reveal">' +
-        '<div class="project-body">' +
-          '<h3>' + p.name + '</h3>' +
-          '<p>' + p.description + '</p>' +
-          '<div class="tags">' + tags + '</div>' +
-          '<div class="product-foot">' +
-            '<span class="product-price">' + p.price + '</span>' + cta +
-          '</div>' +
-        '</div>' +
-      '</div>'
-    );
-  }).join("");
-
   /* ---------- Render source code products ---------- */
   var sourceGrid = document.getElementById("sourceGrid");
   sourceGrid.innerHTML = sourceProducts.map(function (p) {
