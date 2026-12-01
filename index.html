@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Steve — Full Stack Developer</title>
-<meta name="description" content="Steve is a Full Stack Developer building clean, functional, and scalable web applications with React, Node.js, PHP, and MySQL." />
+<title>Steve — Online stores for Instagram &amp; WhatsApp sellers</title>
+<meta name="description" content="I build clean, mobile-friendly online stores and websites for businesses that sell on Instagram and WhatsApp — so you look professional and customers can order anytime." />
 <link rel="icon" type="image/png" href="logo.png" />
 
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Steve — Full Stack Developer" />
-<meta property="og:description" content="I build modern web experiences — Full Stack Developer working with React, Node.js, PHP, and MySQL." />
+<meta property="og:title" content="Your store, open 24/7 — not just in your DMs." />
+<meta property="og:description" content="Clean, mobile-friendly online stores and websites for businesses that sell on Instagram and WhatsApp." />
 <meta name="twitter:card" content="summary" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -464,6 +464,14 @@
     margin-top: 8px;
   }
 
+  .cta-note {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    margin-top: -10px;
+  }
+
+  .cta-note strong { color: var(--text); font-weight: 700; }
+
   @media (max-width: 860px) {
     .hero-inner {
       grid-template-columns: 1fr;
@@ -487,7 +495,17 @@
   .marquee-wrap {
     background: var(--ink);
     overflow: hidden;
-    padding: 20px 0;
+    padding: 14px 0 16px;
+  }
+
+  .marquee-label {
+    text-align: center;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(232, 227, 216, 0.55);
+    margin-bottom: 10px;
   }
 
   .marquee-track {
@@ -508,8 +526,8 @@
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
-    gap: 9px;
-    font-size: 0.9rem;
+    gap: 8px;
+    font-size: 0.82rem;
     font-weight: 500;
     color: #e8e3d8;
     white-space: nowrap;
@@ -517,8 +535,8 @@
 
   .badge img,
   .badge svg {
-    width: 20px;
-    height: 20px;
+    width: 17px;
+    height: 17px;
     flex-shrink: 0;
   }
 
@@ -742,6 +760,143 @@
   }
 
   .project-card.placeholder p { flex: none; }
+
+  .projects-grid.is-narrow {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  /* ---------- Offer (pricing tiers) ---------- */
+  .offer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .offer-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 28px 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card-solid);
+    box-shadow: 0 10px 28px rgba(17, 17, 17, 0.05);
+    transition: transform var(--ease), border-color var(--ease), box-shadow var(--ease);
+  }
+
+  .offer-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-border);
+    box-shadow: 0 16px 34px rgba(201, 139, 34, 0.16);
+  }
+
+  .offer-card h3 { font-size: 1.1rem; font-weight: 700; color: var(--text); }
+
+  .offer-price {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .offer-from { font-size: 0.82rem; font-weight: 500; color: var(--text-dim); }
+
+  .offer-amount {
+    font-size: 1.9rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+  }
+
+  .offer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    flex: 1;
+  }
+
+  .offer-list li {
+    display: flex;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: var(--text-dim);
+  }
+
+  .offer-list li svg { flex-shrink: 0; margin-top: 4px; color: var(--accent); }
+
+  .offer-card .btn { width: 100%; }
+
+  .offer-note {
+    max-width: 560px;
+    margin: 32px auto 0;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-dim);
+  }
+
+  /* ---------- How it works ---------- */
+  .steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .step {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 28px 24px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--card);
+    box-shadow: 0 10px 28px rgba(17, 17, 17, 0.05);
+  }
+
+  .step-num {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .step p { color: var(--text); font-weight: 500; }
+
+  .section-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-top: 40px;
+    text-align: center;
+  }
+
+  .section-cta .cta-note { margin-top: 0; }
+
+  @media (min-width: 760px) {
+    .offer-grid,
+    .steps { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  /* ---------- Shop view (index.html#shop) ---------- */
+  body:not(.view-shop) [data-shop] { display: none !important; }
+  body.view-shop [data-main] { display: none !important; }
+  .shop-intro { padding: calc(var(--nav-h) + 56px) 0 0; }
+  .shop-intro .section-head { margin-bottom: 0; }
+  .shop-back {
+    margin-top: 18px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-ink);
+  }
 
   /* ---------- Contact ---------- */
   .contact-meta {
@@ -1362,13 +1517,13 @@
 
     <nav>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#source" data-nav><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>Source Code</a></li>
+        <li><a href="#offer" data-nav><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Pricing</a></li>
+        <li><a href="#how" data-nav><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>How it works</a></li>
         <li><a href="#projects" data-nav><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/><path d="M8 10v4"/><path d="M12 10v2"/><path d="M16 10v6"/></svg>Projects</a></li>
-        <li><a href="#ebooks" data-nav><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>E-books</a></li>
         <li><a href="#about" data-nav><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>About</a></li>
         <li><a href="inspiration.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>Inspiration</a></li>
         <li><a href="#contact" data-nav><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>Contact</a></li>
-        <li><a href="#support" class="nav-support"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/></svg>Support me</a></li>
+        <li><a href="https://wa.me/2348128089501?text=STORE" class="nav-support" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp me</a></li>
       </ul>
     </nav>
 
@@ -1381,24 +1536,23 @@
 <main id="top">
 
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero" data-main>
     <div class="container hero-inner">
       <div class="hero-left">
-        <h1>I build modern web experiences</h1>
-        <p class="subhead"><strong>Full Stack Developer</strong> — React, Node.js, PHP, MySQL</p>
+        <h1>Your store, open 24/7&nbsp;— not just in your DMs.</h1>
+        <p class="subhead">I build clean, mobile-friendly online stores and websites for businesses that sell on Instagram and WhatsApp — so you look professional and customers can order anytime.</p>
 
         <div class="hero-ctas">
-          <a href="#projects" class="btn btn-primary">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
-            View My Work
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          <a href="https://wa.me/2348128089501?text=STORE" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+            Message me on WhatsApp
           </a>
-          <a href="#contact" class="btn btn-outline">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>
-            Hire Me
+          <a href="#projects" class="btn btn-outline">
+            See my work
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
         </div>
+        <p class="cta-note">Send <strong>"STORE"</strong> and I'll tell you what I need to start.</p>
       </div>
 
       <div class="hero-right">
@@ -1410,6 +1564,7 @@
     </div>
 
     <div class="marquee-wrap" aria-hidden="true">
+      <p class="marquee-label">Built with</p>
       <div class="marquee-track" id="marqueeTrack">
         <span class="badge"><img src="https://cdn.simpleicons.org/react/61DAFB" alt="" loading="lazy" />React</span>
         <span class="badge"><img src="https://cdn.simpleicons.org/nodedotjs/5FA04E" alt="" loading="lazy" />Node.js</span>
@@ -1425,8 +1580,94 @@
     </div>
   </section>
 
+  <!-- OFFER -->
+  <section id="offer" data-main>
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">Pricing</span>
+        <h2>What you <span class="accent-text">get</span></h2>
+      </div>
+
+      <div class="offer-grid">
+        <div class="offer-card reveal">
+          <h3>Starter Store</h3>
+          <div class="offer-price"><span class="offer-from">from</span><span class="offer-amount">₦150,000</span></div>
+          <ul class="offer-list">
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>A clean, mobile-first store (3–5 pages)</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Your products, photos and prices set up</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>A WhatsApp order button on every product</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Live in 7 days</li>
+          </ul>
+        </div>
+
+        <div class="offer-card reveal">
+          <h3>Growth Store</h3>
+          <div class="offer-price"><span class="offer-from">from</span><span class="offer-amount">₦350,000</span></div>
+          <ul class="offer-list">
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Everything in Starter, plus more products</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>A payment gateway (Paystack / Flutterwave)</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Enquiry/contact forms</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>For vendors ready to take real online orders</li>
+          </ul>
+        </div>
+
+        <div class="offer-card reveal">
+          <h3>Custom</h3>
+          <div class="offer-price"><span class="offer-from">from</span><span class="offer-amount">₦500,000</span></div>
+          <ul class="offer-list">
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Booking systems, shipment tracking, dashboards, custom web apps</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Scoped and quoted to your needs</li>
+          </ul>
+          <a href="https://wa.me/2348128089501?text=STORE" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+            Let's talk on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <p class="offer-note reveal">Every project differs — these are starting prices. Message me with what you need for an exact quote.</p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" data-main>
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">How it works</span>
+        <h2>Three steps to <span class="accent-text">your store</span></h2>
+      </div>
+
+      <ol class="steps">
+        <li class="step reveal"><span class="step-num">1</span><p>You message me and tell me about your business.</p></li>
+        <li class="step reveal"><span class="step-num">2</span><p>I build it and send you a preview.</p></li>
+        <li class="step reveal"><span class="step-num">3</span><p>You approve, I launch it, you start selling.</p></li>
+      </ol>
+
+      <div class="section-cta reveal">
+        <a href="https://wa.me/2348128089501?text=STORE" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+          Message me on WhatsApp
+        </a>
+        <p class="cta-note">Send <strong>"STORE"</strong> and I'll tell you what I need to start.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" data-main>
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">My work</span>
+        <h2>Live sites I've <span class="accent-text">built</span></h2>
+        <p>Real stores and apps, online right now. Tap any of them to look around.</p>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid"></div>
+    </div>
+  </section>
+
   <!-- ABOUT -->
-  <section id="about">
+  <section id="about" data-main>
     <div class="container">
       <div class="section-head reveal">
         <span class="section-tag">About me</span>
@@ -1470,21 +1711,32 @@
     </div>
   </section>
 
-  <!-- PROJECTS -->
-  <section id="projects">
+  <!-- PRODUCTS (fixed-price templates) -->
+  <section id="products" data-main>
     <div class="container">
       <div class="section-head reveal">
-        <span class="section-tag">My work</span>
-        <h2>Featured <span class="accent-text">projects</span></h2>
-        <p>A few things I've shipped recently.</p>
+        <span class="section-tag">For developers</span>
+        <h2>Ready-made <span class="accent-text">templates</span></h2>
       </div>
 
-      <div class="projects-grid" id="projectsGrid"></div>
+      <div class="projects-grid is-narrow" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== SHOP VIEW (index.html#shop) — hidden on the main page, linked from the footer ===== -->
+  <section id="shop" class="shop-intro" data-shop>
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Shop</span>
+        <h2>Code, guides &amp; <span class="accent-text">support</span></h2>
+        <p>Source code, e-books, and a way to chip in if my work helped you.</p>
+        <a href="#top" class="shop-back">← Back to home</a>
+      </div>
     </div>
   </section>
 
   <!-- SOURCE CODE -->
-  <section id="source">
+  <section id="source" data-shop>
     <div class="container">
       <div class="section-head reveal">
         <span class="section-tag">Production-ready</span>
@@ -1497,7 +1749,7 @@
   </section>
 
   <!-- E-BOOKS -->
-  <section id="ebooks">
+  <section id="ebooks" data-shop>
     <div class="container">
       <div class="section-head reveal">
         <span class="section-tag">Read</span>
@@ -1582,7 +1834,7 @@
   </div>
 
   <!-- CONNECT -->
-  <section id="connect">
+  <section id="connect" data-main>
     <div class="container">
       <div class="section-head reveal">
         <span class="section-tag">Let's connect</span>
@@ -1595,12 +1847,12 @@
   </section>
 
   <!-- CONTACT -->
-  <section id="contact">
+  <section id="contact" data-main>
     <div class="container">
       <div class="section-head reveal">
-        <span class="section-tag">Contact</span>
-        <h2>Let's <span class="accent-text">work together</span></h2>
-        <p>Have a project in mind? Send a message and I'll get back to you soon.</p>
+        <span class="section-tag">Prefer email?</span>
+        <h2>Send me a <span class="accent-text">message</span></h2>
+        <p>WhatsApp is the fastest way to reach me, but you can also write here and I'll get back to you.</p>
       </div>
 
       <div class="contact-meta reveal">
@@ -1655,7 +1907,7 @@
   </section>
 
   <!-- SUPPORT -->
-  <section id="support" class="support-section">
+  <section id="support" class="support-section" data-shop>
     <div class="container">
       <div class="support-row reveal">
         <div class="support-text">
@@ -1682,12 +1934,12 @@
   <div class="container footer-inner">
     <p id="copyright">&copy; 2026 Steve. All rights reserved.</p>
     <ul class="footer-links">
-      <li><a href="#source">Source Code</a></li>
+      <li><a href="#offer">Pricing</a></li>
       <li><a href="#projects">Projects</a></li>
-      <li><a href="#ebooks">E-books</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="inspiration.html">Inspiration</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li><a href="#shop">Shop</a></li>
     </ul>
   </div>
 </footer>
@@ -1705,54 +1957,57 @@
   var PAYSTACK_PUBLIC_KEY = "pk_live_3f4fb1bdf40f1da007d3baf1740d24950a3d3133";
 
   /* ---------- Data ---------- */
+  /* Proof-of-work cards: no prices here. Swap `thumb` for a new screenshot any time. */
   var projects = [
     {
       name: "Go2Plug",
-      description: "An e-commerce storefront for my own retail business, with a Telegram-based admin bot for orders, stock, and sales.",
-      tags: ["Node.js", "Express", "MongoDB", "Telegram Bot API"],
+      description: "Gadget e-commerce store (my own brand)",
       link: "https://go2plug.shop",
       thumb: "project-go2plug.jpg"
     },
     {
-      name: "Confidence Gate Global",
-      description: "An e-commerce storefront plus a multi-tier partner network (CGN) with referrals, payouts, and a certification academy.",
-      tags: ["Node.js", "Express", "PostgreSQL", "Supabase"],
-      link: "https://confidencegateglobal.com",
-      thumb: "project-confidencegate.jpg"
-    },
-    {
-      name: "Go2Plug Income OS",
-      description: "The admin dashboard for Go2Plug — managing orders, stock, sales, and income in one place.",
-      tags: ["Next.js", "React"],
-      link: "https://go2plug-income-os-frontend.vercel.app",
-      thumb: "project-incomeos.jpg"
-    },
-    {
-      name: "Capital360 Investify",
-      description: "An investment platform.",
-      tags: ["Laravel", "PHP"],
-      link: "https://app.capital360investify.com",
-      thumb: "project-capital360.jpg"
-    },
-    {
-      name: "SendSpaceDock",
-      description: "A freight-forwarding website for ocean, air, and road cargo, with live shipment tracking, quotes, and trade-lane info.",
-      tags: ["React", "Vite", "React Router"],
-      link: "https://freight-dockship.vercel.app",
-      thumb: "project-sendspacedock.jpg"
-    },
-    {
       name: "TraxNYC",
-      description: "A gold and diamond jewelry storefront with live metal prices, collections, a diamond search, a ring builder, and custom-order requests.",
-      tags: ["React", "Vite"],
+      description: "Gold & jewelry online store",
       link: "https://www.traxnycgold.shop",
       thumb: "project-traxnyc.jpg"
     },
     {
-      name: "More projects coming soon",
-      description: "New work is in progress — check back shortly.",
-      tags: [],
-      placeholder: true
+      name: "SendSpaceDock",
+      description: "Freight & shipment tracking app",
+      link: "https://freight-dockship.vercel.app",
+      thumb: "project-sendspacedock.jpg"
+    },
+    {
+      name: "Capital360 Investify",
+      description: "Investment dashboard",
+      link: "https://app.capital360investify.com",
+      thumb: "project-capital360.jpg"
+    },
+    {
+      name: "Confidence Gate Global",
+      description: "Business website",
+      link: "https://confidencegateglobal.com",
+      thumb: "project-confidencegate.jpg"
+    }
+    /* Off the main list for now; add back to show it again:
+    ,{
+      name: "Go2Plug Income OS",
+      description: "Admin dashboard for orders, stock, sales, and income",
+      link: "https://go2plug-income-os-frontend.vercel.app",
+      thumb: "project-incomeos.jpg"
+    }
+    */
+  ];
+
+  /* Fixed-price products for developers (main page, lower section). */
+  var GUMROAD_LINK = "[YOUR_GUMROAD_LINK]"; // paste the full https:// Gumroad URL here
+  var products = [
+    {
+      name: "React + Supabase Auth Template",
+      description: "A ready-to-use authentication system for developers. Clone, configure, ship.",
+      tags: ["React", "Supabase"],
+      price: "$29",
+      link: GUMROAD_LINK
     }
   ];
 
@@ -1807,18 +2062,39 @@
         '</div>'
       );
     }
-    var tags = p.tags.map(function (t) { return '<span class="tag">' + t + '</span>'; }).join("");
+    var tags = (p.tags || []).map(function (t) { return '<span class="tag">' + t + '</span>'; }).join("");
     var thumb = p.thumb
-      ? '<img src="' + p.thumb + '" alt="" loading="lazy" />'
-      : 'Preview coming soon';
+      ? '<img src="' + p.thumb + '" alt="Screenshot of ' + p.name + '" loading="lazy" />'
+      : 'Screenshot coming soon';
     return (
       '<div class="project-card reveal">' +
-        '<div class="project-thumb">' + thumb + '</div>' +
+        '<a class="project-thumb" href="' + p.link + '" target="_blank" rel="noopener noreferrer" tabindex="-1">' + thumb + '</a>' +
+        '<div class="project-body">' +
+          '<h3>' + p.name + '</h3>' +
+          '<p>' + p.description + '</p>' +
+          (tags ? '<div class="tags">' + tags + '</div>' : '') +
+          '<a class="project-link" href="' + p.link + '" target="_blank" rel="noopener noreferrer">View live <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>' +
+        '</div>' +
+      '</div>'
+    );
+  }).join("");
+
+  /* ---------- Render products ---------- */
+  document.getElementById("productsGrid").innerHTML = products.map(function (p) {
+    var tags = p.tags.map(function (t) { return '<span class="tag">' + t + '</span>'; }).join("");
+    var ready = /^https?:\/\//.test(p.link);
+    var cta = ready
+      ? '<a class="project-link" href="' + p.link + '" target="_blank" rel="noopener noreferrer">Get it <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>'
+      : '<span class="project-link">Coming soon</span>';
+    return (
+      '<div class="project-card reveal">' +
         '<div class="project-body">' +
           '<h3>' + p.name + '</h3>' +
           '<p>' + p.description + '</p>' +
           '<div class="tags">' + tags + '</div>' +
-          '<a class="project-link" href="' + p.link + '" target="_blank" rel="noopener noreferrer">View project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>' +
+          '<div class="product-foot">' +
+            '<span class="product-price">' + p.price + '</span>' + cta +
+          '</div>' +
         '</div>' +
       '</div>'
     );
@@ -2087,6 +2363,24 @@
       '</a>'
     );
   }).join("");
+
+  /* ---------- Shop view: index.html#shop shows the shop sections only ---------- */
+  var SHOP_HASHES = ["#shop", "#source", "#ebooks", "#support"];
+  var wasShop = null;
+
+  function applyView() {
+    var hash = window.location.hash;
+    var isShop = SHOP_HASHES.indexOf(hash) !== -1;
+    document.body.classList.toggle("view-shop", isShop);
+    if (wasShop !== null && isShop !== wasShop) {
+      // The target was hidden when the browser tried to scroll to it, so scroll now.
+      var target = !isShop && hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+      if (target) { target.scrollIntoView(); } else { window.scrollTo(0, 0); }
+    }
+    wasShop = isShop;
+  }
+  applyView();
+  window.addEventListener("hashchange", applyView);
 
   /* ---------- Marquee: duplicate content for seamless loop ---------- */
   var track = document.getElementById("marqueeTrack");
