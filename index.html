@@ -1955,6 +1955,20 @@
      Leave blank to keep the "Order via email" fallback as the only path. */
   var PAYSTACK_PUBLIC_KEY = "pk_live_3f4fb1bdf40f1da007d3baf1740d24950a3d3133";
 
+  /* Tell /api/payment about a finished payment so it can verify it with Paystack and send a
+     Telegram alert. Fire-and-forget: it never affects what the buyer sees. */
+  function notifyPayment(reference) {
+    if (!reference) { return; }
+    try {
+      fetch("/api/payment", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reference: reference }),
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) { /* ignore */ }
+  }
+
   /* ---------- Data ---------- */
   /* Proof-of-work cards: no prices here. Swap `thumb` for a new screenshot any time. */
   var projects = [
@@ -2197,7 +2211,8 @@
           { display_name: "E-book", variable_name: "ebook", value: book.title }
         ]
       },
-      callback: function () {
+      callback: function (response) {
+        notifyPayment(response && response.reference);
         checkoutStatus.textContent = "Payment received — check your email for the Paystack receipt.";
         checkoutStatus.className = "form-status checkout-status success";
         checkoutPayBtn.style.display = "none";
@@ -2303,7 +2318,8 @@
           { display_name: "Name", variable_name: "name", value: supportName.value.trim() || "N/A" }
         ]
       },
-      callback: function () {
+      callback: function (response) {
+        notifyPayment(response && response.reference);
         supportStatus.textContent = "Thank you for the support — check your email for the receipt.";
         supportStatus.className = "form-status checkout-status success";
         supportPayBtn.style.display = "none";

@@ -6,6 +6,8 @@
 //
 // The browser only ever talks to /api/lead, so the token is never exposed.
 
+const { sendTelegram, sameOrigin, readBody } = require("./_telegram");
+
 const LIMIT_WINDOW_MS = 15 * 60 * 1000;
 const LIMIT_MAX = 5;
 const hits = new Map(); // best-effort per-instance rate limit: ip -> [timestamps]
@@ -52,25 +54,13 @@ module.exports = async function handler(req, res) {
     res.setHeader("Allow", "POST");
     return res.status(405).json({ ok: false, error: "Method not allowed" });
   }
+  if (!sameOrigin(req)) return res.status(403).json({ ok: false, error: "Forbidden" });
 
-  // Only accept submissions coming from this site's own pages.
-  const origin = req.headers.origin || "";
-  const host = req.headers["x-forwarded-host"] || req.headers.host || "";
-  if (origin && origin.replace(/^https?:\/\//, "") !== host) {
-    return res.status(403).json({ ok: false, error: "Forbidden" });
-  }
-
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = process.env.TELEGRAM_CHAT_ID;
-  if (!token || !chatId) {
+  if (!process.env.TELEGRAM_BOT_TOKEN || !process.env.TELEGRAM_CHAT_ID) {
     return res.status(503).json({ ok: false, error: "Telegram is not configured" });
   }
 
-  let b = req.body;
-  if (typeof b === "string") {
-    try { b = JSON.parse(b); } catch (e) { b = {}; }
-  }
-  b = b || {};
+  const b = readBody(req);
 
   // Honeypot: bots fill the hidden "website" field. Pretend it worked.
   if (b.website) return res.status(200).json({ ok: true });
@@ -84,30 +74,16 @@ module.exports = async function handler(req, res) {
     return res.status(429).json({ ok: false, error: "Too many requests, try again later" });
   }
 
-  const payload = {
-    chat_id: chatId,
-    text: buildMessage(b),
-    disable_web_page_preview: true
-  };
   const wa = waDigits(b.whatsapp || (String(b.reach_via || "").includes("WhatsApp") ? b.phone : ""));
-  if (wa) {
-    payload.reply_markup = { inline_keyboard: [[{ text: "💬 Open WhatsApp chat", url: "https://wa.me/" + wa }]] };
-  }
+  const buttons = wa
+    ? { inline_keyboard: [[{ text: "💬 Open WhatsApp chat", url: "https://wa.me/" + wa }]] }
+    : undefined;
 
   try {
-    const tg = await fetch("https://api.telegram.org/bot" + token + "/sendMessage", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
-    const data = await tg.json();
-    if (!data.ok) {
-      console.error("Telegram rejected the message:", data.description);
-      return res.status(502).json({ ok: false, error: "Telegram rejected the message" });
-    }
+    await sendTelegram(buildMessage(b), buttons);
     return res.status(200).json({ ok: true });
   } catch (err) {
-    console.error("Telegram request failed:", err);
-    return res.status(502).json({ ok: false, error: "Could not reach Telegram" });
+    console.error(err.message);
+    return res.status(err.status || 502).json({ ok: false, error: err.message });
   }
 };
