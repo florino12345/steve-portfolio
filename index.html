@@ -165,6 +165,19 @@
   .nav-links a.nav-support:hover { background: var(--accent); color: #fff; }
   .nav-links a.nav-support::after { display: none; }
 
+  .nav-links a.nav-hire {
+    padding: 8px 18px;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 6px 16px rgba(201, 139, 34, 0.28);
+    transition: background var(--ease);
+  }
+
+  .nav-links a.nav-hire:hover { background: #b57c1c; color: #fff; }
+  .nav-links a.nav-hire::after { display: none; }
+
   .nav-links a::after {
     content: '';
     position: absolute;
@@ -205,7 +218,7 @@
   .nav-toggle.open span:nth-child(2) { opacity: 0; }
   .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-  @media (max-width: 980px) {
+  @media (max-width: 1100px) {
     .nav-toggle { display: flex; }
 
     .nav-links {
@@ -227,7 +240,8 @@
 
     .nav-links.open { max-height: min(70vh, 480px); }
 
-    .nav-links a.nav-support {
+    .nav-links a.nav-support,
+    .nav-links a.nav-hire {
       width: auto;
       margin: 10px 20px;
       justify-content: center;
@@ -471,6 +485,7 @@
   }
 
   .cta-note strong { color: var(--text); font-weight: 700; }
+  .cta-note .cta-link { color: var(--accent-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
   @media (max-width: 860px) {
     .hero-inner {
@@ -1437,7 +1452,8 @@
 
   .footer-links {
     display: flex;
-    gap: 24px;
+    flex-wrap: wrap;
+    gap: 10px 24px;
   }
 
   .footer-links a {
@@ -1517,6 +1533,7 @@
         <li><a href="inspiration.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>Inspiration</a></li>
         <li><a href="#contact" data-nav><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>Contact</a></li>
         <li><a href="https://wa.me/2348128089501?text=STORE" class="nav-support" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp me</a></li>
+        <li><a href="hire.html" class="nav-hire">Hire me</a></li>
       </ul>
     </nav>
 
@@ -1545,7 +1562,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
         </div>
-        <p class="cta-note">Send <strong>"STORE"</strong> and I'll tell you what I need to start.</p>
+        <p class="cta-note">Send <strong>"STORE"</strong> and I'll tell you what I need to start. Prefer a form? <a href="hire.html" class="cta-link">Hire me here</a>.</p>
       </div>
 
       <div class="hero-right">
@@ -1920,6 +1937,7 @@
       <li><a href="#about">About</a></li>
       <li><a href="inspiration.html">Inspiration</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li><a href="hire.html">Hire me</a></li>
       <li><a href="#shop">Shop</a></li>
     </ul>
   </div>
@@ -2442,7 +2460,11 @@
         message: message
       })
     })
-      .then(function (res) { if (!res.ok) { throw new Error("Request failed"); } })
+      .then(function (res) { return res.json().catch(function () { return {}; }); })
+      .then(function (data) {
+        /* FormSubmit answers 200 even when it didn't deliver (e.g. form not activated yet), so check its success flag. */
+        if (String(data.success) !== "true") { throw new Error(data.message || "Not delivered"); }
+      })
       .then(function () {
         status.textContent = "Thanks — your message is on its way. I'll reply within 24 hours.";
         status.classList.add("success");

@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hire me — Steve</title>
+<meta name="description" content="Tell Steve about your project: an online store, business website or custom web app. He'll get back to you on WhatsApp, email or phone." />
+<link rel="icon" type="image/png" href="logo.png" />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Hire me — Steve" />
+<meta property="og:description" content="Tell Steve about your project: an online store, business website or custom web app." />
+<meta name="twitter:card" content="summary" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --bg: #f3eee3;
+    --card: rgba(255, 255, 255, 0.72);
+    --card-solid: #ffffff;
+    --border: rgba(17, 17, 17, 0.08);
+    --accent: #c98b22;
+    --accent-ink: #8a6a1e;
+    --accent-soft: rgba(201, 139, 34, 0.12);
+    --accent-border: rgba(200, 139, 17, 0.34);
+    --ink: #111111;
+    --text: #15181f;
+    --text-dim: #6b6b6b;
+    --radius: 16px;
+    --radius-pill: 999px;
+    --ease: 0.3s ease;
+    --nav-h: 88px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-h);
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(640px 420px at 88% 6%, rgba(201, 139, 34, 0.16), transparent 70%),
+      radial-gradient(520px 420px at 6% 30%, rgba(122, 31, 43, 0.08), transparent 70%),
+      radial-gradient(900px 600px at 50% 110%, rgba(201, 139, 34, 0.10), transparent 70%);
+  }
+
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+  img { max-width: 100%; display: block; }
+  button { font-family: inherit; cursor: pointer; }
+
+  ::selection { background: var(--accent); color: #fff; }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .accent-text { color: var(--accent); }
+
+  /* ---------- Navbar ---------- */
+  .navbar {
+    position: fixed;
+    top: 16px;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    padding: 0 16px;
+  }
+
+  .nav-inner {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 28px rgba(17, 17, 17, 0.07);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: box-shadow var(--ease);
+  }
+
+  .navbar.scrolled .nav-inner {
+    box-shadow: 0 14px 32px rgba(17, 17, 17, 0.12);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .logo-mark {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .nav-links a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--text-dim);
+    white-space: nowrap;
+    transition: color var(--ease);
+    padding: 4px 0;
+  }
+
+  .nav-links a svg { opacity: 0.8; }
+
+  .nav-links a.nav-support {
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    border: 1px solid var(--accent-border);
+    font-weight: 600;
+    transition: background var(--ease), color var(--ease);
+  }
+
+  .nav-links a.nav-support:hover { background: var(--accent); color: #fff; }
+  .nav-links a.nav-support::after { display: none; }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: width var(--ease);
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: var(--text);
+  }
+
+  .nav-links a.active::after {
+    width: 100%;
+  }
+
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    padding: 8px;
+  }
+
+  .nav-toggle span {
+    width: 20px;
+    height: 2px;
+    background: var(--text);
+    transition: transform var(--ease), opacity var(--ease);
+  }
+
+  .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle.open span:nth-child(2) { opacity: 0; }
+  .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  @media (max-width: 1100px) {
+    .nav-toggle { display: flex; }
+
+    .nav-links {
+      position: fixed;
+      top: calc(var(--nav-h) + 4px);
+      left: 16px;
+      right: 16px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 14px 32px rgba(17, 17, 17, 0.12);
+      max-height: 0;
+      overflow-y: auto;
+      transition: max-height var(--ease);
+    }
+
+    .nav-links.open { max-height: min(70vh, 480px); }
+
+    .nav-links a.nav-support {
+      width: auto;
+      margin: 10px 20px;
+      justify-content: center;
+      border-radius: 13px;
+      border-bottom: none;
+    }
+
+    .nav-links a {
+      width: 100%;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links a::after { display: none; }
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 26px;
+    border-radius: 13px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: 1px solid transparent;
+    overflow: hidden;
+    transition: transform var(--ease), background var(--ease), border-color var(--ease), color var(--ease), box-shadow var(--ease);
+  }
+
+  .btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+    pointer-events: none;
+  }
+
+  .btn:hover::after { left: 125%; }
+
+  .btn:hover { transform: translateY(-2px); }
+
+  .btn-accent {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 10px 24px rgba(201, 139, 34, 0.28);
+  }
+
+  .btn-accent:hover { background: #b57c1c; }
+
+  .nav-links a.nav-hire {
+    padding: 8px 18px;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 6px 16px rgba(201, 139, 34, 0.28);
+    transition: background var(--ease);
+  }
+
+  .nav-links a.nav-hire:hover { background: #b57c1c; color: #fff; }
+  .nav-links a.nav-hire::after { display: none; }
+
+  @media (max-width: 1100px) {
+    .nav-links a.nav-hire {
+      width: auto;
+      margin: 10px 20px;
+      justify-content: center;
+      border-radius: 13px;
+      border-bottom: none;
+    }
+  }
+
+  /* ---------- Hire page ---------- */
+  .hire {
+    padding: calc(var(--nav-h) + 40px) 0 72px;
+    min-height: calc(100vh - 120px);
+  }
+
+  .hire-card {
+    max-width: 920px;
+    margin: 0 auto;
+    background: var(--card-solid);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: 0 24px 60px rgba(17, 17, 17, 0.07);
+    padding: 32px 28px 28px;
+  }
+
+  .hire-card h1 {
+    font-size: clamp(1.6rem, 3.4vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .hire-lead {
+    color: var(--text-dim);
+    font-size: 0.92rem;
+    margin-bottom: 24px;
+  }
+
+  .hire-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .hire-col { display: flex; flex-direction: column; gap: 16px; }
+  .hire-col:first-child { padding-right: 24px; border-right: 1px solid var(--border); }
+  .hire-col:last-child { padding-left: 24px; }
+
+  .hire-label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+  }
+
+  /* project type options */
+  .type-group {
+    border: 0;
+    background: #f7f3ea;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .type-option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 16px;
+    cursor: pointer;
+    border-top: 1px solid rgba(17, 17, 17, 0.07);
+    transition: background var(--ease);
+  }
+
+  .type-option:first-of-type { border-top: 0; }
+  .type-option:hover { background: #f1ebdd; }
+
+  .type-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .type-radio {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid rgba(17, 17, 17, 0.28);
+    background: #fff;
+    display: grid;
+    place-items: center;
+    transition: border-color var(--ease);
+  }
+
+  .type-radio::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: scale(0);
+    transition: transform 0.2s ease;
+  }
+
+  .type-option input:checked ~ .type-radio { border-color: var(--accent); }
+  .type-option input:checked ~ .type-radio::after { transform: scale(1); }
+  .type-option:has(input:checked) { background: var(--accent-soft); }
+  .type-option input:focus-visible ~ .type-radio { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .type-text strong {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .type-text span {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+  }
+
+  /* fields */
+  .hire-field { position: relative; }
+
+  .hire-input,
+  .hire-textarea {
+    width: 100%;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text);
+    background: #f7f3ea;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 12px 14px;
+    transition: border-color var(--ease), background var(--ease), box-shadow var(--ease);
+  }
+
+  .hire-input::placeholder,
+  .hire-textarea::placeholder { color: #9a958b; }
+
+  .hire-input:focus,
+  .hire-textarea:focus {
+    outline: none;
+    background: #fff;
+    border-color: var(--accent-border);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+
+  .hire-input.invalid,
+  .hire-textarea.invalid { border-color: #c0392b; }
+
+  .hire-textarea {
+    min-height: 180px;
+    resize: vertical;
+    padding-bottom: 30px;
+    flex: 1;
+  }
+
+  .desc-field { flex: 1; display: flex; }
+
+  .char-count {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    font-size: 0.75rem;
+    color: #9a958b;
+    pointer-events: none;
+  }
+
+  .check-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 0.86rem;
+    color: var(--text);
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  .check-row input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  .wa-field[hidden] { display: none; }
+
+  .method-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .method-chip {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .method-chip input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .method-chip span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    background: #f7f3ea;
+    border: 1px solid transparent;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text);
+    transition: background var(--ease), color var(--ease), border-color var(--ease);
+  }
+
+  .method-chip span::before {
+    content: '✓';
+    display: none;
+  }
+
+  .method-chip:hover span { background: #f1ebdd; }
+
+  .method-chip input:checked + span {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent-ink);
+  }
+
+  .method-chip input:checked + span::before { display: inline; }
+  .method-chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .hire-submit-wrap { margin-top: auto; padding-top: 8px; }
+
+  .hire-submit {
+    width: 100%;
+    border: 0;
+    font-size: 0.95rem;
+    padding: 14px 26px;
+  }
+
+  .hire-submit:disabled { opacity: 0.7; cursor: wait; transform: none; }
+
+  .hire-status {
+    font-size: 0.85rem;
+    color: #c0392b;
+    margin-top: 10px;
+    min-height: 1.2em;
+  }
+
+  .hire-status.ok { color: var(--accent-ink); }
+
+  .hire-status a {
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  /* success state */
+  .hire-done {
+    text-align: center;
+    padding: 28px 8px 12px;
+  }
+
+  .hire-done[hidden] { display: none; }
+
+  .done-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent-ink);
+    display: grid;
+    place-items: center;
+  }
+
+  .hire-done h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+
+  .hire-done p {
+    color: var(--text-dim);
+    max-width: 460px;
+    margin: 0 auto 22px;
+  }
+
+  .done-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border-color: rgba(17, 17, 17, 0.18);
+  }
+
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent-ink); }
+
+  @media (max-width: 760px) {
+    .hire { padding-top: calc(var(--nav-h) + 20px); }
+    .hire-card { padding: 24px 18px 20px; border-radius: 18px; }
+    .hire-grid { grid-template-columns: 1fr; gap: 16px; }
+    .hire-col:first-child { padding-right: 0; border-right: 0; }
+    .hire-col:last-child { padding-left: 0; }
+    .hire-textarea { min-height: 150px; }
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 0;
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .footer-inner p { color: var(--text-dim); font-size: 0.85rem; }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+  }
+
+  .footer-links a {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    transition: color var(--ease);
+  }
+
+  .footer-links a:hover { color: var(--text); }
+
+  /* ---------- Scroll reveal ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html#top" class="logo">
+      <img class="logo-mark" src="logo.png" alt="" />
+      Steve
+    </a>
+
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#offer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Pricing</a></li>
+        <li><a href="index.html#how"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>How it works</a></li>
+        <li><a href="index.html#projects"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/><path d="M8 10v4"/><path d="M12 10v2"/><path d="M16 10v6"/></svg>Projects</a></li>
+        <li><a href="index.html#about"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>About</a></li>
+        <li><a href="inspiration.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>Inspiration</a></li>
+        <li><a href="index.html#contact"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>Contact</a></li>
+        <li><a href="https://wa.me/2348128089501?text=STORE" class="nav-support" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp me</a></li>
+        <li><a href="hire.html" class="nav-hire active" aria-current="page">Hire me</a></li>
+      </ul>
+    </nav>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hire">
+    <div class="container">
+      <div class="hire-card">
+        <form id="hireForm" novalidate>
+          <h1>Tell me about your <span class="accent-text">project</span></h1>
+          <p class="hire-lead">A few details and I'll get back to you within 24 hours with next steps and a quote.</p>
+
+          <div class="hire-grid">
+            <div class="hire-col">
+              <div>
+                <span class="hire-label" id="typeLabel">What should I build?</span>
+                <div class="type-group" role="radiogroup" aria-labelledby="typeLabel" id="typeGroup">
+                  <label class="type-option">
+                    <input type="radio" name="projectType" value="Online store" />
+                    <span class="type-radio" aria-hidden="true"></span>
+                    <span class="type-text"><strong>Online store</strong><span>Sell on Instagram &amp; WhatsApp, 24/7</span></span>
+                  </label>
+                  <label class="type-option">
+                    <input type="radio" name="projectType" value="Business website" />
+                    <span class="type-radio" aria-hidden="true"></span>
+                    <span class="type-text"><strong>Business website</strong><span>Company, brand or portfolio site</span></span>
+                  </label>
+                  <label class="type-option">
+                    <input type="radio" name="projectType" value="Web app" />
+                    <span class="type-radio" aria-hidden="true"></span>
+                    <span class="type-text"><strong>Web app</strong><span>Bookings, tracking, dashboards</span></span>
+                  </label>
+                  <label class="type-option">
+                    <input type="radio" name="projectType" value="Other" />
+                    <span class="type-radio" aria-hidden="true"></span>
+                    <span class="type-text"><strong>Other</strong><span>Something different</span></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="hire-field desc-field">
+                <textarea id="hireDesc" name="description" class="hire-textarea" maxlength="2000" placeholder="Describe the project" aria-label="Describe the project"></textarea>
+                <span class="char-count" id="hireCount" aria-hidden="true">0/2000</span>
+              </div>
+            </div>
+
+            <div class="hire-col">
+              <input type="text" name="name" class="hire-input" placeholder="Your name" aria-label="Your name" autocomplete="name" />
+              <input type="email" name="email" class="hire-input" placeholder="Email" aria-label="Email" autocomplete="email" />
+
+              <div>
+                <input type="tel" name="phone" class="hire-input" placeholder="Phone, e.g. +234 801 234 5678" aria-label="Phone number" autocomplete="tel" />
+                <label class="check-row">
+                  <input type="checkbox" id="sameWa" checked />
+                  Same number on WhatsApp
+                </label>
+              </div>
+
+              <div class="wa-field" id="waField" hidden>
+                <input type="tel" name="whatsapp" class="hire-input" placeholder="WhatsApp number" aria-label="WhatsApp number" />
+              </div>
+
+              <div>
+                <span class="hire-label" id="methodLabel">How should I reach you?</span>
+                <div class="method-chips" role="group" aria-labelledby="methodLabel">
+                  <label class="method-chip"><input type="checkbox" name="method" value="WhatsApp" checked /><span>WhatsApp</span></label>
+                  <label class="method-chip"><input type="checkbox" name="method" value="Email" /><span>Email</span></label>
+                  <label class="method-chip"><input type="checkbox" name="method" value="Phone call" /><span>Phone call</span></label>
+                </div>
+              </div>
+
+              <div class="hp-field" aria-hidden="true">
+                <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+              </div>
+
+              <div class="hire-submit-wrap">
+                <button type="submit" class="btn btn-accent hire-submit" id="hireSubmit">Send request</button>
+                <p class="hire-status" id="hireStatus" role="alert"></p>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <div class="hire-done" id="hireDone" hidden>
+          <div class="done-icon" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+          <h2>Request sent</h2>
+          <p id="hireDoneText">Thanks! I'll get back to you within 24 hours.</p>
+          <div class="done-actions">
+            <a class="btn btn-accent" id="hireDoneWa" href="https://wa.me/2348128089501" target="_blank" rel="noopener noreferrer">Want a faster reply? WhatsApp me</a>
+            <a class="btn btn-outline" href="index.html#projects">See my work</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <p id="copyright">&copy; 2026 Steve. All rights reserved.</p>
+    <ul class="footer-links">
+      <li><a href="index.html#offer">Pricing</a></li>
+      <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="inspiration.html">Inspiration</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+      <li><a href="hire.html">Hire me</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* Delivered via FormSubmit (same inbox as the homepage contact form), no custom backend. */
+  var HIRE_ENDPOINT = "https://formsubmit.co/ajax/ebiesuwaoluwatobi@gmail.com";
+  var WA_NUMBER = "2348128089501";
+
+  var form = document.getElementById("hireForm");
+  var desc = document.getElementById("hireDesc");
+  var count = document.getElementById("hireCount");
+  var sameWa = document.getElementById("sameWa");
+  var waField = document.getElementById("waField");
+  var submitBtn = document.getElementById("hireSubmit");
+  var status = document.getElementById("hireStatus");
+  var done = document.getElementById("hireDone");
+  var doneText = document.getElementById("hireDoneText");
+  var doneWa = document.getElementById("hireDoneWa");
+
+  desc.addEventListener("input", function () {
+    count.textContent = desc.value.length + "/2000";
+  });
+
+  sameWa.addEventListener("change", function () {
+    waField.hidden = sameWa.checked;
+  });
+
+  form.querySelectorAll(".hire-input, .hire-textarea").forEach(function (el) {
+    el.addEventListener("input", function () { el.classList.remove("invalid"); });
+  });
+
+  function fail(msg, el) {
+    status.classList.remove("ok");
+    status.textContent = msg;
+    if (el) { el.classList.add("invalid"); el.focus(); }
+    return false;
+  }
+
+  function waLink(text) {
+    return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text);
+  }
+
+  function joinList(items) {
+    if (items.length < 2) { return items.join(""); }
+    return items.slice(0, -1).join(", ") + " or " + items[items.length - 1];
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (form.elements.website.value) { return; }
+
+    var typeInput = form.querySelector('input[name="projectType"]:checked');
+    var type = typeInput ? typeInput.value : "";
+    var description = desc.value.trim();
+    var name = form.elements.name.value.trim();
+    var email = form.elements.email.value.trim();
+    var phone = form.elements.phone.value.trim();
+    var whatsapp = sameWa.checked ? phone : form.elements.whatsapp.value.trim();
+    var methods = Array.prototype.map.call(
+      form.querySelectorAll('input[name="method"]:checked'),
+      function (m) { return m.value; }
+    );
+
+    form.querySelectorAll(".invalid").forEach(function (el) { el.classList.remove("invalid"); });
+
+    if (!type) { return fail("Pick what you'd like me to build."); }
+    if (!description) { return fail("Tell me a little about the project.", desc); }
+    if (!name) { return fail("Please add your name.", form.elements.name); }
+    if (!methods.length) { return fail("Choose at least one way for me to reach you."); }
+    if (methods.indexOf("Email") > -1 && !email) { return fail("Add your email so I can reply there.", form.elements.email); }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { return fail("That email doesn't look right.", form.elements.email); }
+    if (methods.indexOf("Phone call") > -1 && !phone) { return fail("Add your phone number so I can call you.", form.elements.phone); }
+    if (methods.indexOf("WhatsApp") > -1 && !whatsapp) {
+      return fail("Add your WhatsApp number.", sameWa.checked ? form.elements.phone : form.elements.whatsapp);
+    }
+
+    var summary =
+      "Hi Steve, I'd like to hire you.\n\n" +
+      "Project: " + type + "\n" +
+      "Name: " + name + "\n" +
+      (email ? "Email: " + email + "\n" : "") +
+      (phone ? "Phone: " + phone + "\n" : "") +
+      (whatsapp && whatsapp !== phone ? "WhatsApp: " + whatsapp + "\n" : "") +
+      "Reach me via: " + methods.join(", ") + "\n\n" +
+      description;
+
+    var payload = {
+      _subject: "New project request: " + type + " from " + name,
+      _template: "table",
+      name: name,
+      project_type: type,
+      description: description,
+      phone: phone || "-",
+      whatsapp: whatsapp || "-",
+      reach_via: methods.join(", ")
+    };
+    if (email) { payload.email = email; }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending…";
+    status.classList.add("ok");
+    status.textContent = "";
+
+    fetch(HIRE_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    })
+      .then(function (res) { return res.json().catch(function () { return {}; }); })
+      .then(function (data) {
+        /* FormSubmit answers 200 even when it didn't deliver (e.g. form not activated yet), so check its success flag. */
+        if (String(data.success) !== "true") { throw new Error(data.message || "Not delivered"); }
+      })
+      .then(function () {
+        doneText.textContent = "Thanks, " + name.split(" ")[0] + "! I'll reach you on " +
+          joinList(methods) + " within 24 hours.";
+        doneWa.href = waLink(summary);
+        form.hidden = true;
+        done.hidden = false;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      })
+      .catch(function () {
+        status.classList.remove("ok");
+        status.innerHTML = "";
+        status.appendChild(document.createTextNode("Couldn't send just now. "));
+        var a = document.createElement("a");
+        a.href = waLink(summary);
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = "Send it on WhatsApp instead";
+        status.appendChild(a);
+      })
+      .finally(function () {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send request";
+      });
+  });
+
+  /* ---------- Navbar scroll state ---------- */
+  var navbar = document.getElementById("navbar");
+  function onScroll() { navbar.classList.toggle("scrolled", window.scrollY > 10); }
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  /* ---------- Mobile nav toggle ---------- */
+  var navToggle = document.getElementById("navToggle");
+  var navLinks = document.getElementById("navLinks");
+
+  navToggle.addEventListener("click", function () {
+    var isOpen = navLinks.classList.toggle("open");
+    navToggle.classList.toggle("open", isOpen);
+    navToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  navLinks.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      navLinks.classList.remove("open");
+      navToggle.classList.remove("open");
+      navToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  /* ---------- Footer year ---------- */
+  document.getElementById("copyright").textContent =
+    "© " + new Date().getFullYear() + " Steve. All rights reserved.";
+})();
+</script>
+
+</body>
+</html>
