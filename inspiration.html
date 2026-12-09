@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#f3eee3" />
 <title>Inspiration — Steve</title>
 <meta name="description" content="The people whose hustle, grind, and execution shaped how Steve builds and ships work." />
 <link rel="icon" type="image/png" href="logo.png" />
@@ -599,6 +600,27 @@
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; transition: none; }
   }
+
+  /* ---------- Phones ---------- */
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  a, button, label { -webkit-tap-highlight-color: rgba(201, 139, 34, 0.15); }
+
+  @media (max-width: 760px) {
+    /* iPhone Safari zooms the page into any text field smaller than 16px */
+    input:not([type=checkbox]):not([type=radio]):not(#supportAmountInput),
+    textarea,
+    select { font-size: 16px !important; }
+
+    /* bigger thumb targets for small links */
+    .footer-links { gap: 0 4px; margin-left: -8px; }
+    .footer-links a { display: inline-block; padding: 10px 8px; }
+  }
+
+  @media (max-width: 480px) {
+    .tree-node span { font-size: 0.75rem; }
+    /* the top photos sit above the tree, so leave room under the quote */
+    .tree-wrap { margin-top: 28px; }
+  }
 </style>
 </head>
 <body>
@@ -606,7 +628,7 @@
 <header class="navbar" id="navbar">
   <div class="nav-inner">
     <a href="index.html#top" class="logo">
-      <img class="logo-mark" src="logo.png" alt="" />
+      <img class="logo-mark" src="logo.png" alt="" width="34" height="34" />
       Steve
     </a>
 
@@ -669,7 +691,7 @@
 
         <button type="button" class="tree-node tree-trunk" style="left:50%; top:84.5%;" data-id="steve">
           <div class="tree-node-inner">
-            <img src="profile.png" alt="Steve" />
+            <img src="profile.jpg" alt="Steve" width="84" height="84" decoding="async" />
             <span>Steve</span>
           </div>
         </button>
@@ -743,7 +765,7 @@
     },
     steve: {
       name: "Steve",
-      img: "profile.png",
+      img: "profile.jpg",
       about: "Full Stack Developer building real products: e-commerce storefronts, admin dashboards, investment platforms, one shipped feature at a time.",
       whyLabel: "My mindset",
       why: "Hustle in silence. Grind through doubt. Time won't wait, so execute."

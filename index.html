@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#f3eee3" />
 <title>Steve — Online stores for Instagram &amp; WhatsApp sellers</title>
 <meta name="description" content="I build clean, mobile-friendly online stores and websites for businesses that sell on Instagram and WhatsApp — so you look professional and customers can order anytime." />
 <link rel="icon" type="image/png" href="logo.png" />
@@ -14,6 +15,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://cdn.simpleicons.org" />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
 <style>
@@ -1513,6 +1515,31 @@
     .avatar-ring::before { animation: none; }
     .reveal { opacity: 1; transform: none; transition: none; }
   }
+
+  /* ---------- Phones ---------- */
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  a, button, label { -webkit-tap-highlight-color: rgba(201, 139, 34, 0.15); }
+
+  @media (max-width: 760px) {
+    /* iPhone Safari zooms the page into any text field smaller than 16px */
+    input:not([type=checkbox]):not([type=radio]):not(#supportAmountInput),
+    textarea,
+    select { font-size: 16px !important; }
+
+    /* bigger thumb targets for small links */
+    .footer-links { gap: 0 4px; margin-left: -8px; }
+    .footer-links a { display: inline-block; padding: 10px 8px; }
+  }
+
+  /* the address bar makes 100vh taller than the visible screen on phones */
+  .hero { min-height: 100svh; }
+
+  @media (max-width: 760px) {
+    .project-link { padding: 8px 0; }
+    .meta-item { padding-top: 10px; padding-bottom: 10px; }
+    .cta-note .cta-link { display: inline-block; padding: 6px 0; }
+    .marquee-label { font-size: 0.75rem; }
+  }
 </style>
 </head>
 <body>
@@ -1520,7 +1547,7 @@
 <header class="navbar" id="navbar">
   <div class="nav-inner">
     <a href="#top" class="logo">
-      <img class="logo-mark" src="logo.png" alt="" />
+      <img class="logo-mark" src="logo.png" alt="" width="34" height="34" />
       Steve
     </a>
 
@@ -1567,7 +1594,7 @@
 
       <div class="hero-right">
         <div class="avatar-ring">
-          <div class="avatar"><img src="profile.png" alt="Steve" /></div>
+          <div class="avatar"><img src="profile.jpg" alt="Steve" width="480" height="462" fetchpriority="high" /></div>
         </div>
         <p class="hero-badge">Hello, I'm Steve. <span class="dot"></span> Available for new projects</p>
       </div>
@@ -1945,7 +1972,6 @@
 
 <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
 
-<script src="https://js.paystack.co/v1/inline.js"></script>
 <script>
 (function () {
   "use strict";
@@ -1954,6 +1980,24 @@
      Public key only — never put a Paystack SECRET key in client-side code.
      Leave blank to keep the "Order via email" fallback as the only path. */
   var PAYSTACK_PUBLIC_KEY = "pk_live_3f4fb1bdf40f1da007d3baf1740d24950a3d3133";
+
+  /* Paystack's script is only needed once someone opens a checkout, so it's loaded on demand
+     instead of on every page view. Opening a checkout/support window starts loading it. */
+  var paystackLoading = null;
+  function loadPaystack() {
+    if (typeof PaystackPop !== "undefined") { return Promise.resolve(); }
+    if (!paystackLoading) {
+      paystackLoading = new Promise(function (resolve, reject) {
+        var s = document.createElement("script");
+        s.src = "https://js.paystack.co/v1/inline.js";
+        s.async = true;
+        s.onload = function () { typeof PaystackPop !== "undefined" ? resolve() : reject(new Error("Paystack missing")); };
+        s.onerror = function () { reject(new Error("Paystack failed to load")); };
+        document.head.appendChild(s);
+      }).catch(function (err) { paystackLoading = null; throw err; });
+    }
+    return paystackLoading;
+  }
 
   /* Tell /api/payment about a finished payment so it can verify it with Paystack and send a
      Telegram alert. Fire-and-forget: it never affects what the buyer sees. */
@@ -2064,7 +2108,7 @@
     }
     var tags = (p.tags || []).map(function (t) { return '<span class="tag">' + t + '</span>'; }).join("");
     var thumb = p.thumb
-      ? '<img src="' + p.thumb + '" alt="Screenshot of ' + p.name + '" loading="lazy" />'
+      ? '<img src="' + p.thumb + '" alt="Screenshot of ' + p.name + '" width="760" height="394" loading="lazy" decoding="async" />'
       : 'Screenshot coming soon';
     return (
       '<div class="project-card reveal">' +
@@ -2149,6 +2193,7 @@
   var activeEbook = null;
 
   function openCheckout(book) {
+    loadPaystack().catch(function () {});
     activeEbook = book;
     checkoutCover.src = book.cover || "";
     checkoutCover.alt = book.title;
@@ -2192,9 +2237,19 @@
       return;
     }
 
-    if (!PAYSTACK_PUBLIC_KEY || typeof PaystackPop === "undefined") {
+    if (!PAYSTACK_PUBLIC_KEY) {
       checkoutStatus.textContent = "Card payment isn't set up yet — use the email option below.";
       checkoutStatus.className = "form-status checkout-status error";
+      return;
+    }
+
+    if (typeof PaystackPop === "undefined") {
+      checkoutStatus.textContent = "Loading secure checkout…";
+      checkoutStatus.className = "form-status checkout-status";
+      loadPaystack().then(function () { checkoutPayBtn.click(); }, function () {
+        checkoutStatus.textContent = "Couldn't load the payment form. Check your connection and try again.";
+        checkoutStatus.className = "form-status checkout-status error";
+      });
       return;
     }
 
@@ -2246,6 +2301,7 @@
   }
 
   function openSupportModal(amount) {
+    loadPaystack().catch(function () {});
     setSupportAmount(amount || 0);
     supportEmail.value = "";
     supportName.value = "";
@@ -2301,9 +2357,19 @@
       return;
     }
 
-    if (!PAYSTACK_PUBLIC_KEY || typeof PaystackPop === "undefined") {
+    if (!PAYSTACK_PUBLIC_KEY) {
       supportStatus.textContent = "Card payment isn't set up yet — try again later.";
       supportStatus.className = "form-status checkout-status error";
+      return;
+    }
+
+    if (typeof PaystackPop === "undefined") {
+      supportStatus.textContent = "Loading secure checkout…";
+      supportStatus.className = "form-status checkout-status";
+      loadPaystack().then(function () { supportPayBtn.click(); }, function () {
+        supportStatus.textContent = "Couldn't load the payment form. Check your connection and try again.";
+        supportStatus.className = "form-status checkout-status error";
+      });
       return;
     }
 

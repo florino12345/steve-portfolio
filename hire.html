@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#f3eee3" />
 <title>Hire me — Steve</title>
 <meta name="description" content="Tell Steve about your project: an online store, business website or custom web app. He'll get back to you on WhatsApp, email or phone." />
 <link rel="icon" type="image/png" href="logo.png" />
@@ -675,6 +676,27 @@
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; transition: none; }
   }
+
+  /* ---------- Phones ---------- */
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  a, button, label { -webkit-tap-highlight-color: rgba(201, 139, 34, 0.15); }
+
+  @media (max-width: 760px) {
+    /* iPhone Safari zooms the page into any text field smaller than 16px */
+    input:not([type=checkbox]):not([type=radio]):not(#supportAmountInput),
+    textarea,
+    select { font-size: 16px !important; }
+
+    /* bigger thumb targets for small links */
+    .footer-links { gap: 0 4px; margin-left: -8px; }
+    .footer-links a { display: inline-block; padding: 10px 8px; }
+  }
+
+  .hire { min-height: calc(100svh - 120px); }
+
+  @media (max-width: 760px) {
+    .check-row { padding: 6px 0; margin-top: 4px; }
+  }
 </style>
 </head>
 <body>
@@ -682,7 +704,7 @@
 <header class="navbar" id="navbar">
   <div class="nav-inner">
     <a href="index.html#top" class="logo">
-      <img class="logo-mark" src="logo.png" alt="" />
+      <img class="logo-mark" src="logo.png" alt="" width="34" height="34" />
       Steve
     </a>
 
