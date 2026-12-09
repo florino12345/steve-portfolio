@@ -48,8 +48,15 @@ module.exports = async function handler(req, res) {
     const verify = await fetch("https://api.paystack.co/transaction/verify/" + encodeURIComponent(reference), {
       headers: { Authorization: "Bearer " + secret }
     });
-    const data = await verify.json();
-    tx = data && data.status ? data.data : null;
+    const data = await verify.json().catch(() => ({}));
+    if (verify.status === 401) {
+      console.error("Paystack rejected PAYSTACK_SECRET_KEY:", data.message);
+      return res.status(502).json({ ok: false, error: "Paystack rejected the secret key" });
+    }
+    if (!data.status) {
+      return res.status(400).json({ ok: false, error: "Payment not found", detail: data.message || "" });
+    }
+    tx = data.data;
   } catch (err) {
     console.error("Paystack verify failed:", err);
     return res.status(502).json({ ok: false, error: "Could not reach Paystack" });
