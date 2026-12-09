@@ -2418,8 +2418,32 @@
     revealObserver.observe(el);
   });
 
-  /* ---------- Contact form (delivered via FormSubmit, no custom backend) ---------- */
+  /* ---------- Contact form ----------
+     Sent to Telegram (via /api/lead, a Vercel function that holds the bot token) AND to email
+     (FormSubmit). It counts as sent if either one gets through. */
+  var TELEGRAM_ENDPOINT = "/api/lead";
   var CONTACT_ENDPOINT = "https://formsubmit.co/ajax/ebiesuwaoluwatobi@gmail.com";
+
+  function postJSON(url, body, accepted) {
+    return fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(body)
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (!accepted(res, data)) { throw new Error(data.message || data.error || "Not delivered"); }
+      });
+    });
+  }
+
+  function anyDelivered(promises) {
+    return new Promise(function (resolve, reject) {
+      var left = promises.length;
+      promises.forEach(function (p) {
+        p.then(resolve, function () { if (--left === 0) { reject(new Error("Not delivered")); } });
+      });
+    });
+  }
   var form = document.getElementById("contactForm");
   var status = document.getElementById("formStatus");
   var messageField = document.getElementById("message");
@@ -2450,21 +2474,23 @@
     status.textContent = "Sending…";
     status.classList.remove("success");
 
-    fetch(CONTACT_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({
-        name: name,
-        email: email,
-        _subject: userSubject || "Portfolio contact from " + name,
-        message: message
-      })
-    })
-      .then(function (res) { return res.json().catch(function () { return {}; }); })
-      .then(function (data) {
-        /* FormSubmit answers 200 even when it didn't deliver (e.g. form not activated yet), so check its success flag. */
-        if (String(data.success) !== "true") { throw new Error(data.message || "Not delivered"); }
-      })
+    var toTelegram = postJSON(TELEGRAM_ENDPOINT, {
+      source: "contact",
+      name: name,
+      email: email,
+      subject: userSubject,
+      message: message
+    }, function (res, data) { return res.ok && data.ok === true; });
+
+    /* FormSubmit answers 200 even when it didn't deliver (e.g. form not activated yet), so check its success flag. */
+    var toEmail = postJSON(CONTACT_ENDPOINT, {
+      name: name,
+      email: email,
+      _subject: userSubject || "Portfolio contact from " + name,
+      message: message
+    }, function (res, data) { return String(data.success) === "true"; });
+
+    anyDelivered([toTelegram, toEmail])
       .then(function () {
         status.textContent = "Thanks — your message is on its way. I'll reply within 24 hours.";
         status.classList.add("success");

@@ -823,9 +823,32 @@
 (function () {
   "use strict";
 
-  /* Delivered via FormSubmit (same inbox as the homepage contact form), no custom backend. */
+  /* Each request goes to Telegram (via /api/lead, a Vercel function that holds the bot token)
+     AND to email (FormSubmit). It counts as sent if either one gets through. */
+  var TELEGRAM_ENDPOINT = "/api/lead";
   var HIRE_ENDPOINT = "https://formsubmit.co/ajax/ebiesuwaoluwatobi@gmail.com";
   var WA_NUMBER = "2348128089501";
+
+  function postJSON(url, body, accepted) {
+    return fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(body)
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (!accepted(res, data)) { throw new Error(data.message || data.error || "Not delivered"); }
+      });
+    });
+  }
+
+  function anyDelivered(promises) {
+    return new Promise(function (resolve, reject) {
+      var left = promises.length;
+      promises.forEach(function (p) {
+        p.then(resolve, function () { if (--left === 0) { reject(new Error("Not delivered")); } });
+      });
+    });
+  }
 
   var form = document.getElementById("hireForm");
   var desc = document.getElementById("hireDesc");
@@ -922,16 +945,21 @@
     status.classList.add("ok");
     status.textContent = "";
 
-    fetch(HIRE_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(payload)
-    })
-      .then(function (res) { return res.json().catch(function () { return {}; }); })
-      .then(function (data) {
-        /* FormSubmit answers 200 even when it didn't deliver (e.g. form not activated yet), so check its success flag. */
-        if (String(data.success) !== "true") { throw new Error(data.message || "Not delivered"); }
-      })
+    var toTelegram = postJSON(TELEGRAM_ENDPOINT, {
+      source: "hire",
+      project_type: type,
+      name: name,
+      email: email,
+      phone: phone,
+      whatsapp: whatsapp,
+      reach_via: methods.join(", "),
+      message: description
+    }, function (res, data) { return res.ok && data.ok === true; });
+
+    /* FormSubmit answers 200 even when it didn't deliver (e.g. form not activated yet), so check its success flag. */
+    var toEmail = postJSON(HIRE_ENDPOINT, payload, function (res, data) { return String(data.success) === "true"; });
+
+    anyDelivered([toTelegram, toEmail])
       .then(function () {
         doneText.textContent = "Thanks, " + name.split(" ")[0] + "! I'll reach you on " +
           joinList(methods) + " within 24 hours.";
