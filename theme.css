@@ -1,0 +1,132 @@
+/* =====================================================================
+   Light / dark mode — shared by index.html, hire.html and inspiration.html.
+   Light is each page's own stylesheet; everything here only applies when
+   <html data-mode="dark"> (set before paint by the inline script in <head>).
+   ===================================================================== */
+
+/* ---------- Toggle button (both modes) ---------- */
+.nav-inner > nav { margin-left: auto; }
+
+.mode-btn {
+  position: relative;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  margin-left: 14px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--card-solid);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease;
+}
+
+.mode-btn:hover { border-color: var(--accent-border); color: var(--accent); }
+
+.mode-btn svg {
+  grid-area: 1 / 1;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.mode-btn .moon { opacity: 0; transform: rotate(-90deg) scale(0.4); }
+[data-mode="dark"] .mode-btn .sun { opacity: 0; transform: rotate(90deg) scale(0.4); }
+[data-mode="dark"] .mode-btn .moon { opacity: 1; transform: none; }
+
+@media (max-width: 1100px) {
+  .mode-btn { margin-left: 0; margin-right: 6px; width: 38px; height: 38px; }
+}
+
+/* circular reveal from the button (browsers with View Transitions) */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* ---------- Dark palette ---------- */
+html[data-mode="dark"] {
+  color-scheme: dark;
+  --bg: #0e0d0b;
+  --card: rgba(255, 255, 255, 0.035);
+  --card-solid: #181612;
+  --border: rgba(255, 255, 255, 0.09);
+  --accent: #d99a2b;
+  --accent-ink: #e8b45a;
+  --accent-soft: rgba(217, 154, 43, 0.14);
+  --accent-border: rgba(217, 154, 43, 0.34);
+  --ink: #221f1a;
+  --text: #f1ece2;
+  --text-dim: #a59e92;
+}
+
+[data-mode="dark"] body::before {
+  background:
+    radial-gradient(640px 420px at 88% 6%, rgba(217, 154, 43, 0.11), transparent 70%),
+    radial-gradient(520px 420px at 6% 30%, rgba(217, 154, 43, 0.05), transparent 70%),
+    radial-gradient(900px 600px at 50% 110%, rgba(217, 154, 43, 0.07), transparent 70%);
+}
+
+/* ---------- Nav ---------- */
+[data-mode="dark"] .nav-inner { background: rgba(24, 22, 18, 0.8); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45); }
+[data-mode="dark"] .navbar.scrolled .nav-inner { box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55); }
+
+@media (max-width: 1100px) {
+  [data-mode="dark"] .nav-links { background: #181612; box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55); }
+}
+
+@media (max-width: 760px) {
+  [data-mode="dark"] .nav-inner { background: rgba(24, 22, 18, 0.97); }
+}
+
+/* ---------- Buttons ---------- */
+[data-mode="dark"] .btn-primary { background: #f1ece2; color: #111; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); }
+[data-mode="dark"] .btn-primary:hover { background: #fff; }
+[data-mode="dark"] .btn-outline { background: transparent; color: var(--text); border-color: var(--accent-border); }
+[data-mode="dark"] .btn-outline:hover { color: var(--accent-ink); border-color: var(--accent); }
+[data-mode="dark"] .back-to-top { background: var(--accent); color: #111; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45); }
+
+/* ---------- Surfaces with fixed light colours ---------- */
+[data-mode="dark"] .chip { background: rgba(28, 25, 21, 0.94); box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45); }
+[data-mode="dark"] .marquee-wrap { background: #151310; border-block: 1px solid var(--border); }
+[data-mode="dark"] .svc .svc-ico { border: 1px solid var(--border); }
+[data-mode="dark"] .pain-list li.pain-fix { border-color: var(--accent-border); }
+[data-mode="dark"] .pain-x { background: rgba(224, 112, 124, 0.12); color: #e0707c; }
+[data-mode="dark"] .how-line { background: rgba(255, 255, 255, 0.1); }
+[data-mode="dark"] #projects.night { background: #151310; border: 1px solid var(--border); }
+[data-mode="dark"] .project-card.placeholder,
+[data-mode="dark"] .book-stage,
+[data-mode="dark"] .zip-file { background: var(--card); }
+
+/* brand-coloured social icons are set inline (black for GitHub / X) */
+[data-mode="dark"] .social-card-icon { color: var(--text) !important; background: rgba(255, 255, 255, 0.08) !important; }
+
+/* soft card shadows read as dirt on dark; deepen them */
+[data-mode="dark"] .svc,
+[data-mode="dark"] .perk,
+[data-mode="dark"] .step,
+[data-mode="dark"] .stat,
+[data-mode="dark"] .pain-list li,
+[data-mode="dark"] .social-card,
+[data-mode="dark"] .contact-form,
+[data-mode="dark"] .support-row,
+[data-mode="dark"] .hire-card { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }
+
+/* ---------- Forms ---------- */
+[data-mode="dark"] input:not([type=checkbox]):not([type=radio]),
+[data-mode="dark"] textarea,
+[data-mode="dark"] select,
+[data-mode="dark"] textarea:focus,
+[data-mode="dark"] input:not([type=checkbox]):not([type=radio]):focus {
+  background-color: #12110e;
+  color: var(--text);
+}
+
+[data-mode="dark"] .checkout-item,
+[data-mode="dark"] .support-amount-box { background: #12110e; }
+
+/* hire.html */
+[data-mode="dark"] .type-group,
+[data-mode="dark"] .method-chip span { background: #12110e; }
+[data-mode="dark"] .type-option { border-top-color: var(--border); }
+[data-mode="dark"] .type-option:not(:has(input:checked)):hover,
+[data-mode="dark"] .method-chip:hover input:not(:checked) + span { background: rgba(255, 255, 255, 0.05); }
+[data-mode="dark"] .type-radio { background: transparent; border-color: rgba(255, 255, 255, 0.3); }
